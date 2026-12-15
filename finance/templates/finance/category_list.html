@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Kategoriyalar</h2>
+<a href="{% url 'category_create' %}" class="btn btn-primary mb-3">Qo'shish</a>
+<table class="table">
+  <tr><th>Nomi</th><th>Turi</th><th>Rang</th><th>Faol</th></tr>
+  {% for c in categories %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.get_type_display }}</td>
+    <td><span style="background: {{ c.color }}">&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+    <td>{{ c.is_active|yesno:"Ha,Yo'q" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
