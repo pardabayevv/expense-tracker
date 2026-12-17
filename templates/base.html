@@ -1,10 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Xarajatlar{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
+  <nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'category_list' %}">Xarajatlar</a>
 
+      {% if user.is_authenticated %}
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'category_list' %}">Kategoriyalar</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'account_list' %}">Hamyonlar</a></li>
+      </ul>
+      <form method="post" action="{% url 'logout' %}" class="d-flex">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-light btn-sm">Chiqish ({{ user.username }})</button>
+      </form>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    {% block content %}{% endblock %}
+  </div>
 </body>
 </html>
