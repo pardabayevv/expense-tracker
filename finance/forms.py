@@ -7,7 +7,10 @@ class CategoryForm(forms.ModelForm):
         model = Category
         fields = ['name', 'type', 'color', 'is_active']
         widgets = {
-            'color': forms.TextInput(attrs={'type': 'color'}),
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'type': forms.Select(attrs={'class': 'form-select'}),
+            'color': forms.TextInput(attrs={'type': 'color', 'class': 'form-control form-control-color'}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
 
     def clean_name(self):
